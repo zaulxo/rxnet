@@ -1,0 +1,18 @@
+smiles,name,category
+O=C=O,carbon dioxide,R_CO2
+C,biomethane,R_bio_platform
+OCC1OC(O)C(O)C(O)C1O,glucose,R_sugar
+OC1COC(O)C(O)C1O,xylose,R_sugar
+OCC(O)CO,glycerol,R_bio_platform
+CCO,ethanol,R_bio_platform
+O=Cc1ccco1,furfural,R_bio_platform
+[H][H],hydrogen,I_inorganic
+O,water,I_inorganic
+O=O,oxygen,I_inorganic
+N#N,nitrogen,I_inorganic
+N,ammonia,I_inorganic
+Cl,hydrogen chloride,I_inorganic
+ClCl,chlorine,I_inorganic
+[Na+].[OH-],sodium hydroxide,I_inorganic
+O=S(=O)(O)O,sulfuric acid,I_inorganic
+O=[N+]([O-])O,nitric acid,I_inorganic

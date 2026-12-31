@@ -1,0 +1,51 @@
+name,smiles
+methane,C
+ethane,CC
+ethylene,C=C
+propylene,C=CC
+butane,CCCC
+"1,3-butadiene",C=CC=C
+isobutylene,C=C(C)C
+benzene,c1ccccc1
+toluene,Cc1ccccc1
+o-xylene,Cc1ccccc1C
+p-xylene,Cc1ccc(C)cc1
+naphthalene,c1ccc2ccccc2c1
+water,O
+hydrogen,[H][H]
+oxygen,O=O
+carbon monoxide,[C-]#[O+]
+carbon dioxide,O=C=O
+ammonia,N
+methanol,CO
+acetylene,C#C
+hydrogen chloride,Cl
+chlorine,ClCl
+nitric acid,O=[N+]([O-])O
+sulfuric acid,O=S(=O)(O)O
+hydroxylamine,NO
+hydrogen cyanide,C#N
+ethanol,CCO
+acetic acid,CC(=O)O
+acetic anhydride,CC(=O)OC(C)=O
+acetone,CC(C)=O
+formaldehyde,C=O
+acetaldehyde,CC=O
+ethylene oxide,C1CO1
+propylene oxide,CC1CO1
+phenol,Oc1ccccc1
+cyclohexane,C1CCCCC1
+cyclohexanol,OC1CCCCC1
+isopropanol,CC(C)O
+acrolein,C=CC=O
+nitrobenzene,O=[N+]([O-])c1ccccc1
+salicylic acid,O=C(O)c1ccccc1O
+4-aminophenol,Nc1ccc(O)cc1
+ethylbenzene,CCc1ccccc1
+cumene,CC(C)c1ccccc1
+methacrylic acid,C=C(C)C(=O)O
+dimethyl oxalate,COC(=O)C(=O)OC
+ethylene carbonate,O=C1OCCO1
+gamma-butyrolactone,O=C1CCCO1
+"2-butyne-1,4-diol",OCC#CCO
+isobutane,CC(C)C

@@ -1,0 +1,29 @@
+name,smiles,role
+methane,C,feedstock
+ethane,CC,feedstock
+ethylene,C=C,feedstock
+propylene,C=CC,feedstock
+butane,CCCC,feedstock
+"1,3-butadiene",C=CC=C,feedstock
+isobutylene,C=C(C)C,feedstock
+benzene,c1ccccc1,feedstock
+toluene,Cc1ccccc1,feedstock
+o-xylene,Cc1ccccc1C,feedstock
+p-xylene,Cc1ccc(C)cc1,feedstock
+naphthalene,c1ccc2ccccc2c1,feedstock
+methanol,CO,feedstock
+acetylene,C#C,feedstock
+nitric acid,O=[N+]([O-])O,feedstock
+sulfuric acid,O=S(=O)(O)O,feedstock
+hydroxylamine,NO,feedstock
+hydrogen cyanide,C#N,feedstock
+water,O,co-reagent
+hydrogen,[H][H],co-reagent
+oxygen,O=O,co-reagent
+carbon monoxide,[C-]#[O+],co-reagent
+carbon dioxide,O=C=O,co-reagent
+ammonia,N,co-reagent
+nitrogen,N#N,co-reagent
+hydrogen chloride,Cl,co-reagent
+chlorine,ClCl,co-reagent
+hydrogen peroxide,OO,co-reagent

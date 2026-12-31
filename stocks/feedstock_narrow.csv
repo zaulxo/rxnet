@@ -1,0 +1,27 @@
+name,smiles
+methane,C
+ethane,CC
+ethylene,C=C
+propylene,C=CC
+butane,CCCC
+"1,3-butadiene",C=CC=C
+isobutylene,C=C(C)C
+benzene,c1ccccc1
+toluene,Cc1ccccc1
+o-xylene,Cc1ccccc1C
+p-xylene,Cc1ccc(C)cc1
+naphthalene,c1ccc2ccccc2c1
+water,O
+hydrogen,[H][H]
+oxygen,O=O
+carbon monoxide,[C-]#[O+]
+carbon dioxide,O=C=O
+ammonia,N
+methanol,CO
+acetylene,C#C
+hydrogen chloride,Cl
+chlorine,ClCl
+nitric acid,O=[N+]([O-])O
+sulfuric acid,O=S(=O)(O)O
+hydroxylamine,NO
+hydrogen cyanide,C#N

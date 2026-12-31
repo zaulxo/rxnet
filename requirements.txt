@@ -1,0 +1,26 @@
+# Core rxnet runtime dependencies (Python 3.11 recommended)
+# Install with: pip install --pre -r requirements.txt
+rdkit==2026.3.1
+chemicals==1.5.2
+thermo==0.6.1
+pathermo @ git+https://github.com/dmdqy/pathermo.git
+doranet==0.5.7a1
+synrbl==1.0.6
+rxnmapper==0.4.3
+setuptools<82
+torch>=2.2.0
+transformers>=4.45.0,<5.0.0
+sentencepiece>=0.2.0
+huggingface_hub>=0.25.0
+openai>=1.50.0
+openpyxl>=3.1.0
+matplotlib>=3.9.0
+networkx>=3.3
+pandas>=2.2.0
+numpy>=1.26.4
+scipy>=1.13.0
+sympy>=1.13.0
+PyYAML>=6.0.1
+python-dotenv>=1.0.0
+requests>=2.31.0
+colorama>=0.4.6

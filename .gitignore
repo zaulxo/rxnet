@@ -1,0 +1,46 @@
+# Secrets and local environment
+.env
+*.env
+
+# Virtual environments and caches
+.venv/
+.venv*/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.cache/
+.coverage
+*.egg-info/
+build/
+dist/
+
+# Downloaded external dependencies and model weights
+external/
+aizynth_data/
+
+# Run outputs and caches
+app_runs/
+runs/
+runs_final/
+out/
+cache/
+rxnet/proposers/cache/
+
+# Binary weights and exports
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+*.onnx
+*.hdf5
+*.zip
+*.xlsx
+*.bak*
+
+# Local notes, logs and scratch
+install_logs/
+presentation/
+presentation_playbook.md
+dossier/

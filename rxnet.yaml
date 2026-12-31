@@ -1,0 +1,95 @@
+# rxnet.yaml: central configuration for rxnet.
+# Quote "on" / "off" strings so YAML does not parse them as booleans.
+
+proposer:
+  model: gpt-6-luna
+  effort: medium
+  system_prompt: rxnet/prompts/proposer.md
+  k: 40                       # proposals requested per LLM call
+  calls_per_molecule: 5       # independent LLM calls per molecule, merged under 'llm'; the calls overlap 10-30 %
+  hints: true                 # inject DORAnet rule-class hints into the LLM prompt
+  clean_hints: true           # hints include rule IDs only, no process names
+  repair: true                # repair turn for lines that fail the Balance Check (after the debate and fix)
+  fix_rounds: 10              # rounds of the fix loop: each round, lines still scored low get one GPT fix; stops early when none is left
+  repair_rounds: 10           # rounds of the repair loop: each round, lines still failing the Balance Check get one GPT repair
+  repair_scope: all           # all = lines of every proposer get the repair turn | llm = GPT lines only
+  workers: 10                 # parallel LLM requests
+
+doranet:
+  mode: "on"                  # "on" | "off": independent DORAnet SMARTS rule proposer
+  k: null                     # null = accept all valid proposals (no top-k truncation)
+  max_per_class: null         # null = no per-class cap
+
+aizynth:
+  mode: reranked              # off | raw | reranked
+  az_k: null                  # null = accept all valid proposals from top-200
+
+ibmrxn:
+  mode: "on"                  # "on" | "off": IBM RXN (rxn-sandbox) retrosynthesis proposer
+  k: null                     # null = accept all valid proposals (beam width >= 30)
+
+retrochimera:
+  mode: "on"                  # "on" | "off": Syntheseus RetroChimeraDeNovo proposer
+  k: null                     # null = accept all valid proposals (topn >= 50)
+
+reactiont5:
+  mode: "on"                  # "on" | "off": sagawa/ReactionT5v2-retrosynthesis proposer
+  k: null                     # null = accept all valid proposals (beam width >= 30)
+
+stock:
+  feedstock: narrow           # narrow (= stocks/bought.csv) | wide | ch4_co2 | renewable | path.csv
+  bought_list: stocks/bought.csv
+
+completerxn: "on"             # "on" | "off": CompleteRXN stoichiometry signal
+completerxn_scope: unbalanced # unbalanced: CompleteRXN completes only lines that do not balance as written or
+                              #   by rescaling | all: every line goes through CompleteRXN, and an admitted
+                              #   completion replaces the line as written (if none, the line stays as it was)
+completerxn_batch:
+  max_batch: 32               # CRB/RB inputs per translation batch
+
+search:
+  search_priority: a6             # only used by debate_stage posthoc
+  # score_and_fix (default): the debate runs right after the proposers and scores every raw line, nothing is
+  #   thrown out. Lines scored p <= fix_threshold (or 'infeasible') go back to the LLM with the debate's
+  #   objection, for up to fix_rounds rounds, and every fix is debated too. Then every line goes through the
+  #   Balance Check (plus the repair loop) and every well-formed scored line joins the network.
+  # proposer_tiered: the debate runs first and acts as a gate (use with join_threshold 0.72, min_lead 0.05).
+  debate_stage: score_and_fix     # score_and_fix | proposer_tiered | post_verifier_tiered | proposer | posthoc | off
+  join_threshold: 0.0             # lowest debate p that joins the network (0 = every scored line)
+  fix_threshold: 0.35             # score_and_fix: p at or below this (or verdict infeasible) -> one GPT fix attempt
+  route_score: product            # product = product of step scores (cumulative) | weakest = weakest step
+  debate_tier1_accept: 0.82       # screen p >= this and feasible: scored without the Advocate/Critic debate
+  debate_tier1_reject: 0.35       # screen p <= this, infeasible, one proposer: scored without the debate
+  proposer_debate_threshold: 0.65 # only used by debate_stage proposer
+  proposer_debate_max_rounds: 2
+  min_lead: 0.0                   # lowest lead value still expanded (0 = expand best-first until the budget runs out)
+  thresholds_note: "score_and_fix: join 0.0, fix at p <= 0.35, route score = product, min_lead 0.0, budget decides"
+  parallel: 10
+  max_depth: null
+  max_expansions: null
+  post_join_routes: false     # true = enumerate routes after search; false = graph-first output
+  beam: 8
+  max_routes: 60
+  objective_weights:
+    favourable: 1.0
+    equilibrium-limited: 0.7
+    needs energy input: 0.4
+    unknown: 0.7
+
+post_debate:
+  mode: "off"                 # off | a6 | a3
+  seeds: [2026, 42, 137]
+  judge_scope: routes         # routes | all
+  debater_effort: low
+  share_tool2_cache_across_runs: true
+  debater_model: null
+
+literature:
+  check: false
+  source: europepmc
+  max_steps: 40
+
+limits:
+  ultimate_budget_usd: 10.0   # budget cap of a run in USD; the run stops cleanly and writes its results
+  max_usd_depth1: null
+  max_usd_network: null

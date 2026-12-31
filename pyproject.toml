@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rxnet"
+version = "1.0.0"
+description = "Reaction network discovery for bulk and specialty chemicals"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+rxnet = "rxnet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rxnet*"]
+
+[tool.setuptools.package-data]
+rxnet = ["prompts/*.md"]
